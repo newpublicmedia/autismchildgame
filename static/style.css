@@ -1,0 +1,315 @@
+:root {
+  --bg: #f7fbff;
+  --bg-card: #ffffff;
+  --accent-soft: #b5d9ff;
+  --accent-strong: #5a9bff;
+  --accent-green: #6ac39a;
+  --accent-red: #f28b82;
+  --text-main: #1f2933;
+  --text-soft: #5f6c80;
+  --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.08);
+  --radius-big: 24px;
+  --radius-small: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+  background: radial-gradient(
+    circle at top left,
+    #e6f2ff 0,
+    #f7fbff 45%,
+    #fdfcff 100%
+  );
+  color: var(--text-main);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.page {
+  width: 100%;
+  max-width: 960px;
+  padding: 24px 16px 32px;
+  margin: 0 auto;
+}
+
+.top-bar {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-title {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.lang-switch {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px auto 4px;
+}
+
+.lang-button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-soft);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.3);
+  cursor: pointer;
+  transition: background 140ms ease, transform 100ms ease,
+    box-shadow 140ms ease, color 140ms ease;
+}
+
+.lang-button--active {
+  background: var(--accent-soft);
+  color: var(--text-main);
+  box-shadow: 0 6px 14px rgba(148, 163, 184, 0.45);
+}
+
+.mode-switch {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto 16px;
+}
+
+.mode-button {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-main);
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.3);
+  cursor: pointer;
+  transition: background 160ms ease, transform 120ms ease,
+    box-shadow 160ms ease;
+}
+
+.mode-button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.mode-button--active {
+  background: var(--accent-strong);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+}
+
+.mode {
+  display: none;
+  margin-top: 8px;
+}
+
+.mode--active {
+  display: block;
+}
+
+.mode-title {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+.mode-help {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.card,
+.prompt-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-big);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.prompt-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.prompt-label {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.prompt-word {
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(90, 155, 255, 0.12);
+  color: var(--accent-strong);
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .cards-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.face-card {
+  border-radius: var(--radius-big);
+  background: linear-gradient(135deg, #ffffff, #f5f7ff);
+  padding: 14px 10px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 150ms ease,
+    background 150ms ease;
+}
+
+.face-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.face-emoji {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.face-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.face-card--correct {
+  background: linear-gradient(135deg, #e5f8f0, #ffffff);
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.25);
+}
+
+.face-card--wrong {
+  background: linear-gradient(135deg, #fef2f2, #ffffff);
+  box-shadow: 0 10px 24px rgba(220, 38, 38, 0.25);
+}
+
+.routine-card {
+  border-radius: var(--radius-small);
+  background: linear-gradient(135deg, #ffffff, #f6f6ff);
+  padding: 14px 10px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 150ms ease,
+    background 150ms ease, border-color 150ms ease;
+  border: 2px solid transparent;
+}
+
+.routine-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.routine-icon {
+  font-size: 1.7rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.routine-step-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-soft);
+}
+
+.routine-card--current {
+  border-color: var(--accent-strong);
+  background: linear-gradient(135deg, #e6f0ff, #ffffff);
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.routine-card--done {
+  background: linear-gradient(135deg, #e5f8f0, #ffffff);
+  border-color: rgba(34, 197, 94, 0.7);
+}
+
+.routine-card--wrong {
+  background: linear-gradient(135deg, #fef2f2, #ffffff);
+  border-color: rgba(220, 38, 38, 0.7);
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.message--good {
+  color: var(--accent-green);
+}
+
+.message--bad {
+  color: var(--accent-red);
+}
+
+.primary-button {
+  margin-top: 16px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--accent-strong);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+  transition: transform 120ms ease, box-shadow 150ms ease,
+    background 150ms ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.4);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+.primary-button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+

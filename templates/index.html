@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Feelings &amp; My Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="top-bar">
+        <h1 id="app-title" class="app-title">Feelings &amp; My Day</h1>
+        <p id="app-subtitle" class="app-subtitle">
+          A calm game about emotions and daily routines.
+        </p>
+      </header>
+
+      <section class="lang-switch">
+        <button class="lang-button lang-button--active" data-lang="en">
+          English
+        </button>
+        <button class="lang-button" data-lang="zh">中文</button>
+      </section>
+
+      <section class="mode-switch">
+        <button class="mode-button" data-mode="feelings">Feelings</button>
+        <button class="mode-button" data-mode="routine">My Day</button>
+      </section>
+
+      <section id="feelings-mode" class="mode mode--active">
+        <h2 id="feelings-title" class="mode-title">Feelings</h2>
+        <p id="feelings-help" class="mode-help">
+          Tap the face that matches the feeling word.
+        </p>
+
+        <div class="card prompt-card">
+          <span id="feelings-prompt-label" class="prompt-label"
+            >Find this feeling:</span
+          >
+          <span id="feeling-word" class="prompt-word">Happy</span>
+        </div>
+
+        <div class="cards-row" id="feeling-cards">
+          <!-- Cards are filled by JavaScript -->
+        </div>
+
+        <div class="message" id="feeling-message" aria-live="polite"></div>
+        <button id="feelings-next" class="primary-button">New Feeling</button>
+      </section>
+
+      <section id="routine-mode" class="mode">
+        <h2 id="routine-title" class="mode-title">My Day</h2>
+        <p id="routine-help" class="mode-help">
+          Tap the cards in the order that you like to do these things.
+        </p>
+
+        <div class="card prompt-card">
+          <span id="routine-prompt-label" class="prompt-label">Routine:</span>
+          <span id="routine-name" class="prompt-word">Morning steps</span>
+        </div>
+
+        <div class="cards-row" id="routine-cards">
+          <!-- Cards are filled by JavaScript -->
+        </div>
+
+        <div class="message" id="routine-message" aria-live="polite"></div>
+
+        <button id="routine-reset" class="primary-button">Try Again</button>
+        <button id="routine-next-game" class="primary-button" style="display: none;">
+          Next game
+        </button>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+  </body>
+  </html>
+
