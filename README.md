@@ -1,0 +1,2 @@
+This is an online game designed for children with autism. Players can complete the game by clicking through a sequence of daily activities, thereby developing a sense of order and guiding their daily routines. The game is available in both English and Chinese, providing support and assistance to children with autism and their parents who speak either language.
+这是一款为自闭症儿童设计的在线游戏，游戏者可以点击日常的活动顺序完成游戏，从而建立秩序意识并指导日常行为。本游戏为英语和中文双语，可以为使用英文和中文的自闭症儿童及家长提供服务与帮助。
